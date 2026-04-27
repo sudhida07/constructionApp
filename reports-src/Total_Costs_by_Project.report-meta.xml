@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <chart>
+        <backgroundColor1>#FFFFFF</backgroundColor1>
+        <backgroundColor2>#FFFFFF</backgroundColor2>
+        <backgroundFadeDir>Diagonal</backgroundFadeDir>
+        <chartType>HorizontalBar</chartType>
+        <chartSummaries>
+            <axisBinding>y</axisBinding>
+            <column>s!Total_Costs__c</column>
+        </chartSummaries>
+        <enableHoverLabels>false</enableHoverLabels>
+        <expandOthers>true</expandOthers>
+        <groupingColumn>NAME</groupingColumn>
+        <legendPosition>Bottom</legendPosition>
+        <location>CHART_TOP</location>
+        <showAxisLabels>true</showAxisLabels>
+        <showTotal>false</showTotal>
+        <size>Medium</size>
+        <summaryColumn>s!Total_Costs__c</summaryColumn>
+    </chart>
+    <columns>
+        <field>Status__c</field>
+    </columns>
+    <columns>
+        <field>Budget_Approved__c</field>
+    </columns>
+    <columns>
+        <field>Total_Costs__c</field>
+    </columns>
+    <description>Bar chart showing total costs per project.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>NAME</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Total Costs by Project</name>
+    <reportType>Project__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <aggregates>
+        <acrossGroupingContext>GRAND_SUMMARY</acrossGroupingContext>
+        <calculatedFormula>Total_Costs__c:SUM</calculatedFormula>
+        <datatype>currency</datatype>
+        <description>Sum of Total Costs</description>
+        <developerName>s!Total_Costs__c</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>Sum of Total Costs</masterLabel>
+        <reportType>Project__c</reportType>
+        <scale>2</scale>
+    </aggregates>
+</Report>

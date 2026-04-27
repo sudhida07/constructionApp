@@ -15,13 +15,6 @@
         <locationY>48</locationY>
         <filterLogic>and</filterLogic>
         <filters>
-            <field>Total_Costs__c</field>
-            <operator>GreaterThan</operator>
-            <value>
-                <elementReference>$Record.Budget_Approved__c</elementReference>
-            </value>
-        </filters>
-        <filters>
             <field>Budget_Exceeded__c</field>
             <operator>EqualTo</operator>
             <value>
@@ -31,13 +24,69 @@
         <object>Project__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
+        <connector>
+            <targetReference>Check_Budget_Exceeded</targetReference>
+        </connector>
     </start>
     <status>Active</status>
+    <decisions>
+        <name>Check_Budget_Exceeded</name>
+        <label>Is Budget Exceeded?</label>
+        <locationX>176</locationX>
+        <locationY>168</locationY>
+        <defaultConnectorLabel>No — Budget OK</defaultConnectorLabel>
+        <rules>
+            <name>Budget_Is_Exceeded</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Total_Costs__c</leftValueReference>
+                <operator>GreaterThan</operator>
+                <rightValue>
+                    <elementReference>$Record.Budget_Approved__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Get_Owner_For_Notification</targetReference>
+            </connector>
+            <label>Yes — Over Budget</label>
+        </rules>
+    </decisions>
+    <recordLookups>
+        <name>Get_Owner_For_Notification</name>
+        <label>Get Owner For Notification</label>
+        <locationX>176</locationX>
+        <locationY>288</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Set_Budget_Exceeded_Flag</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <outputReference>ProjectOwner</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Email</queriedFields>
+    </recordLookups>
+    <variables>
+        <name>ProjectOwner</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>User</objectType>
+    </variables>
     <recordUpdates>
         <name>Set_Budget_Exceeded_Flag</name>
         <label>Set Budget Exceeded Flag</label>
         <locationX>176</locationX>
-        <locationY>168</locationY>
+        <locationY>408</locationY>
         <inputAssignments>
             <field>Budget_Exceeded__c</field>
             <value>
@@ -46,32 +95,32 @@
         </inputAssignments>
         <inputReference>$Record</inputReference>
         <connector>
-            <targetReference>Notify_Owner_Budget_Exceeded</targetReference>
+            <targetReference>Notify_Owner</targetReference>
         </connector>
     </recordUpdates>
     <actionCalls>
-        <name>Notify_Owner_Budget_Exceeded</name>
+        <name>Notify_Owner</name>
         <label>Notify Owner Budget Exceeded</label>
         <locationX>176</locationX>
-        <locationY>288</locationY>
+        <locationY>528</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <inputParameters>
             <name>emailAddresses</name>
             <value>
-                <elementReference>$Record.Owner.Email</elementReference>
+                <elementReference>ProjectOwner.Email</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>emailSubject</name>
             <value>
-                <stringValue>⚠️ Budget Exceeded: {!$Record.Name}</stringValue>
+                <stringValue>Budget Exceeded: Project has gone over approved budget</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
             <name>emailBody</name>
             <value>
-                <stringValue>ALERT: Your project "{!$Record.Name}" has EXCEEDED its approved budget. Approved: {!$Record.Budget_Approved__c} | Total Costs: {!$Record.Total_Costs__c} | Over by: {!$Record.Variance__c}. Immediate review required.</stringValue>
+                <stringValue>ALERT: Your project has EXCEEDED its approved budget. Total costs now exceed the approved amount. Immediate review required.</stringValue>
             </value>
         </inputParameters>
     </actionCalls>

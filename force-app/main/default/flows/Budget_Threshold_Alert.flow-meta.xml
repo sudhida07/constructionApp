@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>59.0</apiVersion>
-    <description>Post Chatter and email the project owner when % Budget Used reaches 80% or more.</description>
+    <description>Post Chatter on project record when % Budget Used reaches 80% or more.</description>
     <label>Budget Threshold Alert</label>
     <processMetadataValues>
         <name>BuilderType</name>
@@ -31,13 +31,52 @@
         <object>Project__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
+        <connector>
+            <targetReference>Get_Project_Owner</targetReference>
+        </connector>
     </start>
     <status>Active</status>
-    <actionCalls>
-        <name>Post_Chatter_Threshold_Alert</name>
-        <label>Post Chatter Threshold Alert</label>
+    <recordLookups>
+        <name>Get_Project_Owner</name>
+        <label>Get Project Owner</label>
         <locationX>176</locationX>
         <locationY>168</locationY>
+        <assignNullValuesIfNoRecordsFound>false</assignNullValuesIfNoRecordsFound>
+        <connector>
+            <targetReference>Post_Chatter_Alert</targetReference>
+        </connector>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Id</field>
+            <operator>EqualTo</operator>
+            <value>
+                <elementReference>$Record.OwnerId</elementReference>
+            </value>
+        </filters>
+        <getFirstRecordOnly>true</getFirstRecordOnly>
+        <object>User</object>
+        <outputReference>ProjectOwner</outputReference>
+        <queriedFields>Id</queriedFields>
+        <queriedFields>Email</queriedFields>
+    </recordLookups>
+    <variables>
+        <name>ProjectOwner</name>
+        <dataType>SObject</dataType>
+        <isCollection>false</isCollection>
+        <isInput>false</isInput>
+        <isOutput>false</isOutput>
+        <objectType>User</objectType>
+    </variables>
+    <textTemplates>
+        <name>ChatterAlertMessage</name>
+        <isViewedAsPlainText>true</isViewedAsPlainText>
+        <text>Budget Alert: This project has reached 80% or more of its approved budget. Please review costs immediately.</text>
+    </textTemplates>
+    <actionCalls>
+        <name>Post_Chatter_Alert</name>
+        <label>Post Chatter Alert</label>
+        <locationX>176</locationX>
+        <locationY>288</locationY>
         <actionName>chatterPost</actionName>
         <actionType>chatterPost</actionType>
         <inputParameters>
@@ -47,38 +86,38 @@
             </value>
         </inputParameters>
         <inputParameters>
-            <name>message</name>
+            <name>text</name>
             <value>
-                <stringValue>⚠️ Budget Alert: This project has reached 80% or more of its approved budget. Current usage: {!$Record.Percent_Budget_Used__c}%. Please review costs.</stringValue>
+                <elementReference>ChatterAlertMessage</elementReference>
             </value>
         </inputParameters>
         <connector>
-            <targetReference>Send_Email_to_Owner</targetReference>
+            <targetReference>Send_Threshold_Email</targetReference>
         </connector>
     </actionCalls>
     <actionCalls>
-        <name>Send_Email_to_Owner</name>
-        <label>Send Email to Owner</label>
+        <name>Send_Threshold_Email</name>
+        <label>Send Threshold Email</label>
         <locationX>176</locationX>
-        <locationY>288</locationY>
+        <locationY>408</locationY>
         <actionName>emailSimple</actionName>
         <actionType>emailSimple</actionType>
         <inputParameters>
             <name>emailAddresses</name>
             <value>
-                <elementReference>$Record.Owner.Email</elementReference>
+                <elementReference>ProjectOwner.Email</elementReference>
             </value>
         </inputParameters>
         <inputParameters>
             <name>emailSubject</name>
             <value>
-                <stringValue>Budget Threshold Alert: {!$Record.Name} has reached 80% of budget</stringValue>
+                <stringValue>Budget Threshold Alert: Project has reached 80% of approved budget</stringValue>
             </value>
         </inputParameters>
         <inputParameters>
             <name>emailBody</name>
             <value>
-                <stringValue>Your project "{!$Record.Name}" has used {!$Record.Percent_Budget_Used__c}% of its approved budget of {!$Record.Budget_Approved__c}. Total costs to date: {!$Record.Total_Costs__c}. Remaining variance: {!$Record.Variance__c}. Please review and take action if needed.</stringValue>
+                <stringValue>Your project has used 80% or more of its approved budget. Please review costs and take action if needed.</stringValue>
             </value>
         </inputParameters>
     </actionCalls>

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<FlexiPage xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Lightning Record Page for Project with budget highlights and cost related list.</description>
+    <masterLabel>Project Record Page</masterLabel>
+    <sobjectType>Project__c</sobjectType>
+    <template>
+        <name>force_record_layout:RecordLayoutTemplate</name>
+    </template>
+    <type>RecordPage</type>
+    <flexiPageRegions>
+        <mode>Replace</mode>
+        <name>highlights</name>
+        <type>Region</type>
+        <itemInstances>
+            <componentInstance>
+                <componentName>force:highlightsPanel</componentName>
+            </componentInstance>
+        </itemInstances>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <mode>Replace</mode>
+        <name>main</name>
+        <type>Region</type>
+        <itemInstances>
+            <componentInstance>
+                <componentName>force:relatedList</componentName>
+                <componentInstanceProperties>
+                    <name>relatedList</name>
+                    <value>Costs__r</value>
+                </componentInstanceProperties>
+            </componentInstance>
+        </itemInstances>
+        <itemInstances>
+            <componentInstance>
+                <componentName>force:feed</componentName>
+            </componentInstance>
+        </itemInstances>
+    </flexiPageRegions>
+    <flexiPageRegions>
+        <mode>Replace</mode>
+        <name>sidebar</name>
+        <type>Region</type>
+        <itemInstances>
+            <componentInstance>
+                <componentName>force:recordDetail</componentName>
+            </componentInstance>
+        </itemInstances>
+    </flexiPageRegions>
+</FlexiPage>

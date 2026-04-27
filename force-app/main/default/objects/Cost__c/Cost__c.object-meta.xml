@@ -33,7 +33,6 @@
     </listViews>
     <listViews>
         <fullName>Costs_by_Category</fullName>
-        <columns>Name</columns>
         <columns>Project__c</columns>
         <columns>Category__c</columns>
         <columns>Amount__c</columns>

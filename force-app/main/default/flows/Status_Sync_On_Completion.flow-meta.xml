@@ -31,6 +31,9 @@
         <object>Project__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>
         <triggerType>RecordAfterSave</triggerType>
+        <connector>
+            <targetReference>Set_Status_Completed</targetReference>
+        </connector>
     </start>
     <status>Active</status>
     <recordUpdates>
