@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Total_Costs__c</fullName>
+    <label>Total Costs</label>
+    <precision>18</precision>
+    <required>false</required>
+    <scale>2</scale>
+    <summarizedField>Cost__c.Amount__c</summarizedField>
+    <summaryForeignKey>Cost__c.Project__c</summaryForeignKey>
+    <summaryOperation>SUM</summaryOperation>
+    <trackHistory>false</trackHistory>
+    <type>Summary</type>
+</CustomField>

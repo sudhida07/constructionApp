@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <columns>
+        <field>COST_NAME</field>
+    </columns>
+    <columns>
+        <field>Project__c</field>
+    </columns>
+    <columns>
+        <field>Category__c</field>
+    </columns>
+    <columns>
+        <field>Amount__c</field>
+    </columns>
+    <columns>
+        <field>Vendor__c</field>
+    </columns>
+    <columns>
+        <field>Status__c</field>
+    </columns>
+    <columns>
+        <field>Invoice_Date__c</field>
+    </columns>
+    <description>Table showing top 10 cost line items by amount.</description>
+    <format>Tabular</format>
+    <name>Top 10 Cost Line Items</name>
+    <reportType>Cost__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>false</showSubTotals>
+    <sortColumn>Amount__c</sortColumn>
+    <sortOrder>Desc</sortOrder>
+    <rowLimit>10</rowLimit>
+</Report>

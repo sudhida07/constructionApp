@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Report xmlns="http://soap.sforce.com/2006/04/metadata">
+    <chart>
+        <backgroundColor1>#FFFFFF</backgroundColor1>
+        <backgroundColor2>#FFFFFF</backgroundColor2>
+        <backgroundFadeDir>Diagonal</backgroundFadeDir>
+        <chartType>Donut</chartType>
+        <enableHoverLabels>true</enableHoverLabels>
+        <expandOthers>true</expandOthers>
+        <groupingColumn>Category__c</groupingColumn>
+        <legendPosition>Bottom</legendPosition>
+        <location>CHART_TOP</location>
+        <showAxisLabels>true</showAxisLabels>
+        <showTotal>true</showTotal>
+        <summaryColumn>s!Amount__c</summaryColumn>
+    </chart>
+    <columns>
+        <field>COST_NAME</field>
+    </columns>
+    <columns>
+        <field>Project__c</field>
+    </columns>
+    <columns>
+        <field>Category__c</field>
+    </columns>
+    <columns>
+        <field>Amount__c</field>
+    </columns>
+    <columns>
+        <field>Status__c</field>
+    </columns>
+    <description>Donut chart showing sum of costs grouped by category.</description>
+    <format>Summary</format>
+    <groupingsDown>
+        <dateGranularity>Day</dateGranularity>
+        <field>Category__c</field>
+        <sortOrder>Asc</sortOrder>
+    </groupingsDown>
+    <name>Costs by Category</name>
+    <params>
+        <name>co</name>
+        <value>1</value>
+    </params>
+    <reportType>Cost__c</reportType>
+    <scope>organization</scope>
+    <showDetails>true</showDetails>
+    <showGrandTotal>true</showGrandTotal>
+    <showSubTotals>true</showSubTotals>
+    <aggregates>
+        <acrossGroupingContext>GRAND_SUMMARY</acrossGroupingContext>
+        <calculatedFormula>Amount__c:SUM</calculatedFormula>
+        <datatype>currency</datatype>
+        <description>Sum of Amount</description>
+        <developerName>s!Amount__c</developerName>
+        <isActive>true</isActive>
+        <isCrossBlock>false</isCrossBlock>
+        <masterLabel>Sum of Amount</masterLabel>
+        <reportType>Cost__c</reportType>
+        <scale>2</scale>
+    </aggregates>
+</Report>

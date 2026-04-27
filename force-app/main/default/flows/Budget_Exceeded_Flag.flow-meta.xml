@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>59.0</apiVersion>
+    <description>Set Budget_Exceeded__c flag and notify owner when Total Costs exceed Approved Budget.</description>
+    <label>Budget Exceeded Flag</label>
+    <processMetadataValues>
+        <name>BuilderType</name>
+        <value>
+            <stringValue>LightningFlowBuilder</stringValue>
+        </value>
+    </processMetadataValues>
+    <processType>AutoLaunchedFlow</processType>
+    <start>
+        <locationX>176</locationX>
+        <locationY>48</locationY>
+        <filterLogic>and</filterLogic>
+        <filters>
+            <field>Total_Costs__c</field>
+            <operator>GreaterThan</operator>
+            <value>
+                <elementReference>$Record.Budget_Approved__c</elementReference>
+            </value>
+        </filters>
+        <filters>
+            <field>Budget_Exceeded__c</field>
+            <operator>EqualTo</operator>
+            <value>
+                <booleanValue>false</booleanValue>
+            </value>
+        </filters>
+        <object>Project__c</object>
+        <recordTriggerType>CreateAndUpdate</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+    <recordUpdates>
+        <name>Set_Budget_Exceeded_Flag</name>
+        <label>Set Budget Exceeded Flag</label>
+        <locationX>176</locationX>
+        <locationY>168</locationY>
+        <inputAssignments>
+            <field>Budget_Exceeded__c</field>
+            <value>
+                <booleanValue>true</booleanValue>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+        <connector>
+            <targetReference>Notify_Owner_Budget_Exceeded</targetReference>
+        </connector>
+    </recordUpdates>
+    <actionCalls>
+        <name>Notify_Owner_Budget_Exceeded</name>
+        <label>Notify Owner Budget Exceeded</label>
+        <locationX>176</locationX>
+        <locationY>288</locationY>
+        <actionName>emailSimple</actionName>
+        <actionType>emailSimple</actionType>
+        <inputParameters>
+            <name>emailAddresses</name>
+            <value>
+                <elementReference>$Record.Owner.Email</elementReference>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailSubject</name>
+            <value>
+                <stringValue>⚠️ Budget Exceeded: {!$Record.Name}</stringValue>
+            </value>
+        </inputParameters>
+        <inputParameters>
+            <name>emailBody</name>
+            <value>
+                <stringValue>ALERT: Your project "{!$Record.Name}" has EXCEEDED its approved budget. Approved: {!$Record.Budget_Approved__c} | Total Costs: {!$Record.Total_Costs__c} | Over by: {!$Record.Variance__c}. Immediate review required.</stringValue>
+            </value>
+        </inputParameters>
+    </actionCalls>
+</Flow>
